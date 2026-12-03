@@ -201,6 +201,64 @@ window.DragonApp = window.DragonApp || {};
         ['Marco tenía el mapa. _ sabía la ruta.', 'Por eso', 'Por eso expresa una consecuencia.'],
         ['Adrián encontró una nota. La nota era azul. Sustituye «La nota» por un pronombre.', 'Ella', 'Ella sustituye a «la nota» y evita repetirla.']
     ];
+    const subjectPredicate = [
+        ['El dragón protegido vigila el castillo.', 'El dragón protegido', 'vigila el castillo', 'El sujeto nombra quién realiza la acción.'],
+        ['Las niñas encontraban pistas antiguas.', 'Las niñas', 'encontraban pistas antiguas', 'El grupo Las niñas concuerda con el verbo encontraban.'],
+        ['Mañana viajará Marco en el tren.', 'Marco', 'viajará en el tren mañana', 'Marco es el núcleo del sujeto; puede aparecer al final.'],
+        ['Los alumnos de tercero leen un cuento.', 'Los alumnos de tercero', 'leen un cuento', 'El sujeto está formado por el grupo Los alumnos de tercero.'],
+        ['Bajo la lluvia, la familia abrió el paraguas.', 'la familia', 'abrió el paraguas bajo la lluvia', 'La familia realiza la acción del verbo abrió.'],
+        ['Alicia y su hermano cruzaron el puente.', 'Alicia y su hermano', 'cruzaron el puente', 'Hay un sujeto compuesto: Alicia y su hermano.'],
+        ['Durante el invierno vuelan al sur.', 'los patos', 'vuelan al sur durante el invierno', 'Completa el sujeto con los patos, manteniendo la concordancia.'],
+        ['El equipo investigador encontró una pista secreta.', 'El equipo investigador', 'encontró una pista secreta', 'El sujeto El equipo investigador necesita el verbo encontró.']
+    ];
+    const demonstrativePossessiveArticles = [
+        ['Completa con el artículo: _ dragón protege la torre.', 'El', 'El acompaña a un sustantivo masculino singular.'],
+        ['Completa con el demostrativo adecuado: _ mapa está cerca de mí.', 'Este', 'Este indica cercanía y concuerda con mapa en masculino singular.'],
+        ['Completa con el posesivo adecuado: Mis amigas guardaron _ mochilas.', 'sus', 'Sus indica que las mochilas pertenecen a varias personas.'],
+        ['Elige el demostrativo para señalar dos libros lejanos.', 'Esos', 'Esos señala varios objetos masculinos lejanos.'],
+        ['Completa con el artículo: _ niñas leen juntas.', 'Las', 'Las acompaña a un sustantivo femenino plural.'],
+        ['Completa: Aquella montaña es muy alta. La palabra «Aquella» es un ...', 'demostrativo', 'Aquella indica distancia y acompaña al sustantivo montaña.'],
+        ['Completa: Mi abrigo está mojado. «Mi» es un determinante...', 'posesivo', 'Mi expresa pertenencia.'],
+        ['Escribe el artículo que falta: _ lunas iluminan el camino.', 'Las', 'Las concuerda en femenino y plural con lunas.']
+    ];
+    const morphologyNouns = [
+        ['Escribe el femenino de «príncipe».', 'princesa', 'Príncipe pasa a princesa, otro sustantivo femenino.'],
+        ['Escribe el masculino de «profesora».', 'profesor', 'Profesora tiene el masculino profesor.'],
+        ['Escribe el singular de «cartas».', 'carta', 'Cartas pasa a carta en singular.'],
+        ['Escribe el femenino plural de «alumno».', 'alumnas', 'Alumnas concuerda en femenino y plural.'],
+        ['Escribe el plural de «caracol».', 'caracoles', 'Caracol forma el plural caracoles.'],
+        ['Escribe el singular de «paredes».', 'pared', 'Paredes pasa a pared en singular.']
+    ];
+    const lexicalFormation = [
+        ['sacapuntas', 'compuesta', 'Sacapuntas une sacar y puntos.'],
+        ['lavavajillas', 'compuesta', 'Lavavajillas une lavar y vajillas.'],
+        ['guardabosques', 'compuesta', 'Guardabosques une guardar y bosques.'],
+        ['casita', 'derivada', 'Casita se forma con la palabra casa y el diminutivo -ita.'],
+        ['golazo', 'derivada', 'Golazo añade el aumentativo -azo a gol.'],
+        ['florecita', 'derivada', 'Florecita añade el diminutivo -ita a flor.'],
+        ['caserón', 'derivada', 'Caserón añade el aumentativo -ón a casa.'],
+        ['pelota', 'derivada', 'Pelotaza usa el aumentativo -azo: pelotaza.'],
+        ['librito', 'derivada', 'Librito añade el diminutivo -ito a libro.'],
+        ['balonazo', 'derivada', 'Balonazo añade el aumentativo -azo a balón.']
+    ];
+    const haAOrthography = [
+        ['Mi hermana _ hecho el dibujo.', 'ha', 'Ha se usa como verbo haber; después viene el participio hecho.'],
+        ['Mañana iremos _ la biblioteca.', 'a', 'A es una preposición; introduce el destino biblioteca.'],
+        ['El mago _ creado una luz brillante.', 'ha', 'Ha acompaña al participio creado.'],
+        ['Volveremos _ casa después del entrenamiento.', 'a', 'A introduce el lugar al que se vuelve.'],
+        ['Lume _ hecho una pregunta a la biblioteca.', 'ha', 'Ha es la forma del verbo haber y se escribe con h.'],
+        ['El tren va _ salir a las ocho.', 'a', 'A precede al infinitivo salir y no lleva h.'],
+        ['Kiko _ hecho mucho ejercicio.', 'ha', 'Ha hecho es una forma compuesta.'],
+        ['Vamos _ jugar al patio.', 'a', 'A precede al infinitivo jugar.']
+    ];
+    const augmentativeDiminutive = [
+        ['Escribe un diminutivo de «casa».', 'casita', 'El sufijo -ita forma el diminutivo casita.'],
+        ['Escribe un aumentativo de «gol».', 'golazo', 'El sufijo -azo forma el aumentativo golazo.'],
+        ['Escribe un diminutivo de «libro».', 'librito', 'El sufijo -ito forma el diminutivo librito.'],
+        ['Escribe un aumentativo de «pelota».', 'pelotazo', 'El sufijo -azo expresa mayor tamaño.'],
+        ['Clasifica «florecita»: ¿diminutivo o aumentativo?', 'diminutivo', 'Florecita añade el diminutivo -ita.'],
+        ['Clasifica «caserón»: ¿diminutivo o aumentativo?', 'aumentativo', 'Caserón añade el aumentativo -ón.']
+    ];
 
     function writtenQuestion(strategyId, prompt, answer, step, explanation) {
         return { strategyId, prompt, answer, options: null, activityType: 'written', paso1: step, paso2: explanation };
@@ -450,7 +508,7 @@ window.DragonApp = window.DragonApp || {};
         }
     }
 
-    function generateByStrategy(strategyId, options = {}) {
+    function generateByStrategyInternal(strategyId, options = {}) {
         const id = Number(strategyId);
         const requestedQuestion = Number(options.questionNumber ?? options.index);
         const questionNumber = Number.isInteger(requestedQuestion)
@@ -460,6 +518,15 @@ window.DragonApp = window.DragonApp || {};
         const settings = { ...options, questionNumber, strategyId: id };
         if (id >= 401 && id <= 403) {
             return generateRecovery2ByStrategy(id, questionNumber);
+        }
+        if (id === 13) {
+            if (questionNumber % 4 === 0) {
+                const [text, answer, explanation] = pick(haAOrthography, settings);
+                const format = easyFormat(questionNumber);
+                if (format === 0) return writtenQuestion(13, `Completa con «a» o «ha»: «${text}».`, answer, 'Distingue la preposición a del verbo haber ha.', explanation);
+                if (format === 1) return selectionQuestion(13, `Elige «a» o «ha» para completar: «${text}».`, answer, ['a', 'ha'], 'Comprueba si se puede sustituir por haber o si indica dirección.', explanation);
+                return dragQuestion(13, `Arrastra la forma correcta: «${text}».`, answer, ['a', 'ha'], 'Ha acompaña a un participio; a suele introducir destino o infinitivo.', explanation);
+            }
         }
         if ([1, 2, 13, 14].includes(id)) return spellingQuestion(id, settings);
         if (id === 3) {
@@ -482,13 +549,27 @@ window.DragonApp = window.DragonApp || {};
         }
         if (id === 5) {
             const [word, answer, explanation] = pick(syllables, settings);
-            const isStress = ['llana', 'aguda'].includes(answer);
+            const isStress = ['llana', 'aguda', 'esdrújula'].includes(answer);
             const format = easyFormat(questionNumber);
             if (format === 0) return writtenQuestion(5, isStress ? `¿Qué tipo de acentuación tiene «${word}»: aguda, llana o esdrújula?` : `Clasifica «${word}» por sus sílabas.`, answer, 'Separa la palabra en sílabas y observa cuál recibe la fuerza.', explanation);
             if (format === 1) return selectionQuestion(5, `Selecciona la clasificación de «${word}».`, answer, isStress ? ['llana', 'aguda', 'esdrújula'] : ['monosílaba', 'bisílaba', 'trisílaba', 'polisílaba'], 'Separa la palabra en sílabas.', explanation);
             return dragQuestion(5, `Arrastra la clasificación correcta de «${word}».`, answer, isStress ? ['llana', 'aguda', 'esdrújula'] : ['monosílaba', 'bisílaba', 'trisílaba', 'polisílaba'], 'Cuenta las sílabas o observa la acentuación.', explanation);
         }
         if (id === 6) {
+            if (questionNumber % 3 === 0) {
+                const [prompt, answer, explanation] = pick(demonstrativePossessiveArticles, settings);
+                const format = easyFormat(questionNumber);
+                if (format === 0) return writtenQuestion(6, prompt, answer, 'Observa género, número y cercanía o pertenencia.', explanation);
+                if (format === 1) return selectionQuestion(6, prompt, answer, ['El', 'Este', 'sus', 'demostrativo'], 'El determinante debe concordar con el sustantivo.', explanation);
+                return dragQuestion(6, `Arrastra el determinante adecuado: ${prompt}`, answer, ['El', 'Este', 'sus', 'demostrativo'], 'Relaciona el determinante con el sustantivo.', explanation);
+            }
+            if (questionNumber % 3 === 1) {
+                const [prompt, answer, explanation] = pick(morphologyNouns, settings);
+                const format = easyFormat(questionNumber);
+                if (format === 0) return writtenQuestion(6, prompt, answer, 'Cambia género o número sin cambiar el significado.', explanation);
+                if (format === 1) return selectionQuestion(6, prompt, answer, ['princesa', 'profesor', 'carta', 'alumnas'], 'Observa si se pide femenino, masculino, singular o plural.', explanation);
+                return dragQuestion(6, `Arrastra la forma correcta: ${prompt}`, answer, ['princesa', 'profesor', 'carta', 'alumnas'], 'Cambia solo género o número.', explanation);
+            }
             const [prompt, answer, explanation] = pick(grammar, settings);
             const format = easyFormat(questionNumber);
             if (format === 0) return writtenQuestion(6, prompt, answer, 'Piensa si el sustantivo o pronombre debe concordar en género, número o persona.', explanation);
@@ -496,6 +577,30 @@ window.DragonApp = window.DragonApp || {};
             return dragQuestion(6, `Arrastra la respuesta correcta: ${prompt}`, answer, ['libros', 'libro', 'ella', 'ellos'], 'La palabra debe concordar.', explanation);
         }
         if (id === 7) {
+            if (questionNumber % 3 === 0) {
+                const [text, subject, predicate, explanation] = pick(subjectPredicate, settings);
+                const asksPredicate = questionNumber % 6 === 0;
+                const answer = asksPredicate ? predicate : subject;
+                const format = easyFormat(questionNumber);
+                if (format === 0) return writtenQuestion(7, `En «${text}», escribe ${asksPredicate ? 'el predicado' : 'el sujeto'}.`, answer, asksPredicate ? 'El predicado incluye el verbo y lo que se dice del sujeto.' : 'El sujeto indica quién realiza o recibe la acción.', explanation);
+                if (format === 1) return selectionQuestion(7, `¿Cuál es ${asksPredicate ? 'el predicado' : 'el sujeto'} de «${text}»?`, answer, [subject, predicate, 'la torre'], 'Separa quién realiza la acción de lo que se dice.', explanation);
+                return dragQuestion(7, `Arrastra ${asksPredicate ? 'el predicado' : 'el sujeto'} de «${text}».`, answer, [subject, predicate, 'la torre'], 'Localiza el núcleo del sujeto o el verbo y su predicado.', explanation);
+            }
+            if (questionNumber % 3 === 1) {
+                const completions = [
+                    ['_____ prepara el desayuno.', 'Marta', 'Marta prepara el desayuno.', 'Marta concuerda con prepara.'],
+                    ['Los dragones _____ sobre el castillo.', 'vuelan', 'Los dragones vuelan sobre el castillo.', 'Vuelan concuerda en número y persona con Los dragones.'],
+                    ['Mis hermanos _____ una historia divertida.', 'escribieron', 'Mis hermanos escribieron una historia divertida.', 'Escribieron concuerda en plural con Mis hermanos.'],
+                    ['La clase de tercero _____ el mapa.', 'encontró', 'La clase de tercero encontró el mapa.', 'La clase es singular y necesita encontró.'],
+                    ['Alicia y Hugo _____ el cofre.', 'abrieron', 'Alicia y Hugo abrieron el cofre.', 'Un sujeto compuesto en plural usa abrieron.'],
+                    ['El dragón pequeño _____ por el cielo.', 'vuela', 'El dragón pequeño vuela por el cielo.', 'El sujeto singular concuerda con vuela.']
+                ];
+                const [text, answer, complete, explanation] = pick(completions, settings);
+                const format = easyFormat(questionNumber);
+                if (format === 0) return writtenQuestion(7, `Completa la oración: «${text}».`, answer, 'El sujeto y el verbo deben concordar en género, número y persona.', `${explanation} Resultado: «${complete}».`);
+                if (format === 1) return selectionQuestion(7, `Elige la palabra que completa con concordancia: «${text}».`, answer, ['vuelan', 'vuela', 'abrieron', 'Marta'], 'Comprueba quién realiza la acción y qué forma concuerda.', explanation);
+                return dragQuestion(7, `Arrastra la palabra que completa: «${text}».`, answer, ['Marta', 'vuelan', 'vuela', 'abrieron'], 'Concordancia entre sujeto y predicado.', explanation);
+            }
             const [text, answer, explanation] = pick(adjectives, settings);
             const format = easyFormat(questionNumber);
             if (format === 0) return writtenQuestion(7, `Escribe el adjetivo de la oración: «${text}».`, answer, 'Busca la palabra que expresa una cualidad o característica.', explanation);
@@ -524,6 +629,25 @@ window.DragonApp = window.DragonApp || {};
             return dragQuestion(10, `Arrastra el signo adecuado: «${text}».`, answer, ['.', ',', '¿', '!'], 'Preguntar, exclamar, separar o terminar.', explanation);
         }
         if (id === 11) {
+            if (questionNumber % 6 === 1) {
+                const [prompt, answer, explanation] = pick(augmentativeDiminutive, settings);
+                const format = easyFormat(questionNumber);
+                if (format === 0) return writtenQuestion(11, prompt, answer, 'Observa si el sufijo expresa tamaño mayor o menor.', explanation);
+                if (format === 1) return selectionQuestion(11, prompt, answer, ['diminutivo', 'aumentativo', 'compuesta'], 'Busca los sufijos -ito, -ita, -ón o -azo.', explanation);
+                return dragQuestion(11, `Arrastra la respuesta: ${prompt}`, answer, ['diminutivo', 'aumentativo', 'casita', 'golazo'], 'Los sufijos cambian el tamaño expresado.', explanation);
+            }
+            if (questionNumber % 3 === 0) {
+                const [word, answer, explanation] = pick(lexicalFormation, settings);
+                const format = easyFormat(questionNumber);
+                if (format === 0) {
+                    const prompt = answer === 'compuesta'
+                        ? `¿Es «${word}» una palabra compuesta o derivada?`
+                        : `¿Cómo está formada «${word}»: derivada, simple o compuesta?`;
+                    return writtenQuestion(11, prompt, answer, 'Observa si la palabra une raíces o añade prefijos/sufijos.', explanation);
+                }
+                if (format === 1) return selectionQuestion(11, `Clasifica «${word}».`, answer, ['compuesta', 'derivada', 'simple'], 'Une palabras o añade morfemas.', explanation);
+                return dragQuestion(11, `Arrastra la clasificación de «${word}».`, answer, ['compuesta', 'derivada', 'simple'], 'Piensa en su procedencia y su estructura.', explanation);
+            }
             const [derivative, primitive, explanation] = pick(wordFamilies, settings);
             const format = easyFormat(questionNumber);
             if (format === 0) return writtenQuestion(11, `¿Cuál es la palabra primitiva de «${derivative}»?`, primitive, 'La palabra primitiva no procede de otra palabra de su familia.', explanation);
@@ -572,6 +696,32 @@ window.DragonApp = window.DragonApp || {};
             totalParagraphs: story.paragraphs.length,
             ...story.paragraphs[index]
         };
+    }
+
+    const recentByStrategy = {};
+    function exerciseSignature(exercise) {
+        return JSON.stringify({
+            prompt: String(exercise.prompt || ''),
+            answer: String(exercise.answer ?? '')
+        });
+    }
+    function generateByStrategy(strategyId, options = {}) {
+        const id = Number(strategyId);
+        const recent = Array.isArray(recentByStrategy[id]) ? recentByStrategy[id] : [];
+        let selected = null;
+        for (let attempt = 0; attempt < 12; attempt += 1) {
+            const candidate = generateByStrategyInternal(id, options);
+            const signature = exerciseSignature(candidate);
+            const repetitions = recent.filter(value => value === signature).length;
+            if (recent[recent.length - 1] !== signature && repetitions < 2) {
+                selected = candidate;
+                break;
+            }
+        }
+        if (!selected) selected = generateByStrategyInternal(id, options);
+        recent.push(exerciseSignature(selected));
+        recentByStrategy[id] = recent.slice(-40);
+        return selected;
     }
 
     window.DragonApp.GeneratorLengua = {

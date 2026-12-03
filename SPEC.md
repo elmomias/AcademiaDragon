@@ -35,14 +35,28 @@ Datos almacenados:
 {
     name: String,
     modoRecuperacion: Boolean,
+    modoKiko: Boolean,
     progresoMath: {},
     progresoLengua: {},
+    progresoKiko: {},
+    estrategiasActivas: {
+        math3: [1, 2, 3, 4],
+        math2: [101, 102],
+        kiko: [301, 302, 303, 304]
+    },
     misterioProgreso: {},
-    sesiones: []
+    sesiones: [],
+    sesionesKiko: [],
+    actividadesCompletadas: [],
+    actividadesCompletadasKiko: []
 }
 ```
 
 El almacenamiento debe migrar automaticamente formatos antiguos con una propiedad `students` y normalizar el nombre vacio o los marcadores historicos DRAGON 01-22.
+Cuando `modoKiko` esta activo, el progreso se registra solo en sus propiedades internas y no se combina con los mapas ordinarios.
+Las categorias matematicas del alumno se filtran por `estrategiasActivas`. Desactivar una categoria no elimina su progreso: solo la oculta hasta una activacion posterior.
+
+`Storage.isStrategyActive(subject, strategyId)` comprueba el desbloqueo y `Storage.toggleStrategy(subject, strategyId)` lo cambia y persiste. `subject` usa `math3`, `math2` o `kiko`.
 
 ## 4. Vistas principales
 
@@ -96,6 +110,20 @@ Categorias:
 - 16 Multiplicacion: suma repetida, tablas y factores.
 - 101 Descomposicion U-D-C hasta 999, solo en recuperacion.
 - 102 Series de 2, 5 y 10, solo en recuperacion.
+- 301-304 Para Kiko: numeracion, comparacion, sumas y restas con/sin llevadas.
+- 305 Medidas en cm/m, litros y kilos.
+- 306 Monedas y compras.
+- 307 Horas y minutos.
+- 308 Multiplicacion, suma repetida y repartos iguales.
+
+Las plantillas visuales pueden ampliar el contrato base con `activityType` y `visual`:
+
+- `place-number`: colocar una tarjeta en un hueco de recta numerica.
+- `order`: reordenar tarjetas por arrastre, clic de intercambio o flechas del teclado.
+- `match`: unir elementos mediante seleccion izquierda/derecha o arrastre.
+- `choice`: escoger una opcion accesible con clic, toque o teclado.
+
+Todas estas interacciones mantienen `answer`, `paso1` y `paso2` para el feedback y registro de progreso.
 
 ## 7. Generador de Lengua
 

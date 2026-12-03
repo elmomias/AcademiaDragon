@@ -3,16 +3,56 @@ window.DragonApp = window.DragonApp || {};
 (function () {
     const STORAGE_KEY = 'dragon_data_local_v2';
     const PIN_SECRET = '5210';
+    const DEFAULT_ACTIVE_STRATEGIES = Object.freeze({
+        math3: Object.freeze([1, 2, 3, 4]),
+        math2: Object.freeze([101, 102]),
+        kiko: Object.freeze([301, 302, 303, 304]),
+        language3: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]),
+        language2: Object.freeze([401, 402, 403])
+    });
+    const VALID_STRATEGIES = Object.freeze({
+        math3: Object.freeze([200, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16]),
+        math2: Object.freeze([101, 102]),
+        kiko: Object.freeze([301, 302, 303, 304, 305, 306, 307, 308]),
+        language3: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]),
+        language2: Object.freeze([401, 402, 403])
+    });
+
+    function normalizeActiveStrategies(value, legacyKiko) {
+        const source = value && typeof value === 'object' ? value : {};
+        const normalized = {};
+        Object.entries(DEFAULT_ACTIVE_STRATEGIES).forEach(([itinerary, defaults]) => {
+            const raw = Array.isArray(source[itinerary]) ? source[itinerary] : null;
+            if (raw) {
+                normalized[itinerary] = [...new Set(raw
+                    .map(Number)
+                    .filter(id => VALID_STRATEGIES[itinerary].includes(id)))];
+                return;
+            }
+            if (itinerary === 'kiko' && legacyKiko && typeof legacyKiko === 'object') {
+                normalized.kiko = VALID_STRATEGIES.kiko.filter(id => legacyKiko[id] === true);
+                return;
+            }
+            normalized[itinerary] = [...defaults];
+        });
+        return normalized;
+    }
 
     function createDefaultData() {
         return {
             name: '',
             modoRecuperacion: false,
+            modoKiko: false,
             progresoMath: {},
             progresoLengua: {},
+            progresoKiko: {},
+            estrategiasActivas: normalizeActiveStrategies(),
+            historialEjerciciosRecientes: {},
             misterioProgreso: {},
             sesiones: [],
-            actividadesCompletadas: []
+            sesionesKiko: [],
+            actividadesCompletadas: [],
+            actividadesCompletadasKiko: []
         };
     }
 
@@ -30,12 +70,24 @@ window.DragonApp = window.DragonApp || {};
         return {
             name,
             modoRecuperacion: Boolean(source.modoRecuperacion),
+            modoKiko: Boolean(source.modoKiko),
             progresoMath: source.progresoMath && typeof source.progresoMath === 'object' ? source.progresoMath : {},
             progresoLengua: source.progresoLengua && typeof source.progresoLengua === 'object' ? source.progresoLengua : {},
+            progresoKiko: source.progresoKiko && typeof source.progresoKiko === 'object' ? source.progresoKiko : {},
+            estrategiasActivas: normalizeActiveStrategies(source.estrategiasActivas, source.estrategiasKiko),
+            historialEjerciciosRecientes: source.historialEjerciciosRecientes
+                && typeof source.historialEjerciciosRecientes === 'object'
+                && !Array.isArray(source.historialEjerciciosRecientes)
+                ? source.historialEjerciciosRecientes
+                : {},
             misterioProgreso: source.misterioProgreso && typeof source.misterioProgreso === 'object' ? source.misterioProgreso : {},
             sesiones: Array.isArray(source.sesiones) ? source.sesiones : [],
+            sesionesKiko: Array.isArray(source.sesionesKiko) ? source.sesionesKiko : [],
             actividadesCompletadas: Array.isArray(source.actividadesCompletadas)
                 ? source.actividadesCompletadas
+                : [],
+            actividadesCompletadasKiko: Array.isArray(source.actividadesCompletadasKiko)
+                ? source.actividadesCompletadasKiko
                 : []
         };
     }
@@ -80,9 +132,74 @@ window.DragonApp = window.DragonApp || {};
         return saveData(data);
     }
 
+    function setModoKiko(enabled) {
+        const data = getData();
+        data.modoKiko = Boolean(enabled);
+        return saveData(data);
+    }
+
+    function getItineraryKey(subject) {
+        const key = String(subject || '');
+        if (!Object.prototype.hasOwnProperty.call(DEFAULT_ACTIVE_STRATEGIES, key)) {
+            throw new Error(`Itinerario no válido: ${key}`);
+        }
+        return key;
+    }
+
+    function isStrategyActive(subject, strategyId) {
+        const itinerary = getItineraryKey(subject);
+        const data = getData();
+        return data.estrategiasActivas[itinerary].includes(Number(strategyId));
+    }
+
+    function toggleStrategy(subject, strategyId) {
+        const itinerary = getItineraryKey(subject);
+        const id = Number(strategyId);
+        if (!VALID_STRATEGIES[itinerary].includes(id)) {
+            throw new Error(`Estrategia no válida para ${itinerary}: ${strategyId}`);
+        }
+        const data = getData();
+        const active = new Set(data.estrategiasActivas[itinerary]);
+        if (active.has(id)) active.delete(id);
+        else active.add(id);
+        data.estrategiasActivas[itinerary] = VALID_STRATEGIES[itinerary].filter(value =>
+            active.has(value)
+        );
+        return saveData(data);
+    }
+
+    function exerciseHistoryKey(subject, strategyId) {
+        return `${subject === 'lengua' ? 'lengua' : 'math'}:${Number(strategyId)}`;
+    }
+
+    function getRecentExercises(subject, strategyId) {
+        const data = getData();
+        const history = data.historialEjerciciosRecientes || {};
+        const values = history[exerciseHistoryKey(subject, strategyId)];
+        return Array.isArray(values) ? values.slice(-40) : [];
+    }
+
+    function recordRecentExercise(subject, strategyId, exercise) {
+        const data = getData();
+        const history = data.historialEjerciciosRecientes || {};
+        const key = exerciseHistoryKey(subject, strategyId);
+        const signatures = Array.isArray(history[key]) ? history[key] : [];
+        const signature = JSON.stringify({
+            prompt: String(exercise.prompt || ''),
+            answer: String(exercise.answer ?? '')
+        });
+        signatures.push(signature);
+        history[key] = signatures.slice(-40);
+        data.historialEjerciciosRecientes = history;
+        return saveData(data);
+    }
+
     function updateProgress(subject, strategyId, isCorrect) {
         const data = getData();
-        const property = subject === 'lengua' ? 'progresoLengua' : 'progresoMath';
+        const isKikoMath = data.modoKiko && subject === 'math';
+        const property = isKikoMath
+            ? 'progresoKiko'
+            : subject === 'lengua' ? 'progresoLengua' : 'progresoMath';
         const id = String(strategyId);
         const record = data[property][id] || { intentos: 0, aciertos: 0, dominio: 0 };
 
@@ -90,7 +207,8 @@ window.DragonApp = window.DragonApp || {};
         if (isCorrect) record.aciertos = Number(record.aciertos) + 1;
         record.dominio = Math.round((record.aciertos / record.intentos) * 100);
         data[property][id] = record;
-        data.sesiones.push({
+        const sessions = isKikoMath ? data.sesionesKiko : data.sesiones;
+        sessions.push({
             fecha: new Date().toISOString(),
             subject,
             strategyId,
@@ -113,7 +231,11 @@ window.DragonApp = window.DragonApp || {};
         const data = getData();
         const safeTotal = Math.max(1, Number(total) || 1);
         const safeScore = Math.max(0, Math.min(safeTotal, Number(score) || 0));
-        data.actividadesCompletadas.push({
+        const isKikoMath = data.modoKiko && subject === 'math';
+        const completed = isKikoMath
+            ? data.actividadesCompletadasKiko
+            : data.actividadesCompletadas;
+        completed.push({
             fecha: new Date().toISOString(),
             subject: subject === 'lengua' ? 'lengua' : 'math',
             strategyId: Number(strategyId),
@@ -127,15 +249,22 @@ window.DragonApp = window.DragonApp || {};
     function resetActivity(subject, strategyId) {
         const data = getData();
         const safeSubject = subject === 'lengua' ? 'lengua' : 'math';
+        const isKikoMath = data.modoKiko && safeSubject === 'math';
         const id = String(strategyId);
-        const progressProperty = safeSubject === 'lengua' ? 'progresoLengua' : 'progresoMath';
+        const progressProperty = isKikoMath
+            ? 'progresoKiko'
+            : safeSubject === 'lengua' ? 'progresoLengua' : 'progresoMath';
 
         delete data[progressProperty][id];
-        data.actividadesCompletadas = (data.actividadesCompletadas || []).filter(activity =>
+        const completedProperty = isKikoMath
+            ? 'actividadesCompletadasKiko'
+            : 'actividadesCompletadas';
+        const sessionsProperty = isKikoMath ? 'sesionesKiko' : 'sesiones';
+        data[completedProperty] = (data[completedProperty] || []).filter(activity =>
             activity.subject !== safeSubject
             || Number(activity.strategyId) !== Number(strategyId)
         );
-        data.sesiones = (data.sesiones || []).filter(session =>
+        data[sessionsProperty] = (data[sessionsProperty] || []).filter(session =>
             session.subject !== safeSubject
             || Number(session.strategyId) !== Number(strategyId)
         );
@@ -193,7 +322,8 @@ window.DragonApp = window.DragonApp || {};
 
         [
             ['Matemáticas', data.progresoMath],
-            ['Lengua', data.progresoLengua]
+            ['Lengua', data.progresoLengua],
+            ['Para Kiko', data.progresoKiko]
         ].forEach(([subject, progress]) => {
             Object.entries(progress).forEach(([strategyId, record]) => {
                 rows.push([
@@ -223,11 +353,17 @@ window.DragonApp = window.DragonApp || {};
     window.DragonApp.Storage = {
         STORAGE_KEY,
         PIN_SECRET,
+        DEFAULT_ACTIVE_STRATEGIES,
         getData,
         saveData,
         setStudentName,
         setRecuperacion,
         setModoRecuperacion: setRecuperacion,
+        setModoKiko,
+        isStrategyActive,
+        toggleStrategy,
+        getRecentExercises,
+        recordRecentExercise,
         updateProgress,
         updateMysteryProgress,
         completeActivity,
